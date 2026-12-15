@@ -28,6 +28,8 @@
             margin-top: 0;
             margin-bottom: 44px;
             color: #ebd2a5;
+            cursor: pointer;
+            user-select: none;
         }
 
         .subtitle::after {
@@ -43,6 +45,14 @@
         .calendar-container {
             max-width: 600px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .special-section {
+            max-width: 600px;
+            margin: 28px auto 0;
             display: flex;
             flex-direction: column;
             gap: 15px;
@@ -69,6 +79,18 @@
             background: rgba(255, 244, 224, 0.12);
             border-color: rgba(235, 210, 165, 0.65);
             box-shadow: 0 0 20px rgba(235, 210, 165, 0.12);
+        }
+
+        .door.secret {
+            display: none;
+            background: rgba(235, 210, 165, 0.1);
+            border-color: rgba(235, 210, 165, 0.55);
+            box-shadow: 0 0 24px rgba(235, 210, 165, 0.14);
+        }
+
+        .door.secret.revealed {
+            display: block;
+            animation: fadeIn 0.35s ease;
         }
 
         .door-header {
@@ -189,9 +211,10 @@
 <body>
 
     <h1>Adventskalender 2026</h1>
-    <div class="subtitle">von Josie & Finn</div>
+    <div class="subtitle" id="secret-trigger">von Josie & Finn</div>
 
     <div class="calendar-container" id="calendar"></div>
+    <div class="special-section" id="special-doors"></div>
 
     <script>
         const tuerchenDaten = [
@@ -203,7 +226,7 @@
             { tag: 6,  ueberschrift: "Odessa bis Bukarest", dateiname: "OdessaBisBukarest", text: "Niklas hat dieses Lied mal irgendwann ausgegraben und hat es uns in kleinem Rahmen vorgespielt. Seit dem ist es mein Lieblingslied von Bernhard und es wurde auf dem Bundeslager in der Notenpresse rauf und runter gespielt. Die Bilder sind dieses Jahr im März auf Fahrt mit Leon in Bukarest entstanden.  " },
             { tag: 7,  ueberschrift: "Die Stille hütet", dateiname: "DieStilleHütet", text: "Dieses Lied ist im März diesen Jahres auf einer Fahrt mit Leon nach Rumänien entstanden. Mitten in Siebenbürgen saßen wir im Kirchenfestungsgraben in Kreisch und blickten auf die Mauern der befestigten Anlage. Am Abend zuvor hatten Leon und ich mit dem Kastellan des Schlosses am Feuer gesessen und uns über die Pfadfinderei und das Leben unterhalten. Wir haben vom Bürgermeister gebrannten Schnaps, den der Kastellan uns einschenkte, getrunken und hatten einen wunderbaren Abend unter dem Sternenhimmel. Am Morgen danach saßen wir also noch nach dem Aufstehen im Garten und setzten die Zeilen dieses Liedes zusammen. Ob man merkt, dass wir durch die Fahrt begeistert vom Land und den dort lebenden Menschen waren? Die Melodie ist erst nach der Fahrt entstanden und Leon hat sie bis heute nicht ganz gehört. Ich bin gespannt was er dazu sagt...  - finn" },
             { tag: 8,  ueberschrift: "Bonnie Jean Cameron", dateiname: "BonnieJeanCameron", text: "Dieses Lied habe ich zum ersten Mal in einer Niedernhausener Singerunde gehört. Ich hatte sofort tagelang einen Ohrwurm und habe es mir oft in den folgenden Niedernhausener Singerunden gewünscht. Ein wunderschönes Lied mit einer wunderschönen Aufnahme der foreign feathers. Vielen Dank dafür! Das Bild ist auf dem Bundeslager in einer kleinen Mittagspause entstanden. Große Teile der Notenpresse schliefen und ich habe einfach mein Liederbuch durchgeblättert und alles gespielt was ich den anderen schon immer mal zeigen wollte. Bonnie Jean Cameron war dabei und viele haben dieses Lied neu entdeckt, haben es sich in den kommenden Singerunden immer wieder gewünscht, weil es einfach zu schön ist, um es nicht ganz am Ende der Singerunde bei Kerzenschein zu spielen.   -finn" },
-            { tag: 9,  ueberschrift: "Frühlingsmelancholie", dateiname: "Frühlingsmelancholie", text: "Auch im Frühling, wo die Wiesen und Felder vor Leben sprühen, überall Schmetterlinge und Insekten herumsausen und der Himmel einfach unverschämt blau ist, können mal eher wehmütige Gefühle aufkommen.\nDiese wiedersprüchlichen erscheinenden Gefühle  habe ich versucht mit dem Lied ein bisschen einzufangen.  -Josie" },
+            { tag: 9,  ueberschrift: "Frühlingsmelancholie", dateiname: "Frühlingsmelancholie", text: "Auch im Frühling, wo die Wiesen und Felder vor Leben sprühen, überall Schmetterlinge und Insekten herumsausen und der Himmel einfach unverschämt blau ist, können mal eher wehmütige Gefühle aufkommen.\nDiese wiedersprüchlichen erscheinenden Gefühle  habe ich versucht mit dem Lied ein bisschen einzufangen.  -Josie" },
             { tag: 10, ueberschrift: "Katzen auf Sofas", dateiname: "KatzenAufSofas", text: "Vielen Dank an die Katzenrunde für die tolle Aufnahme! Spätestens nach dem Trifels Auftritt des Lieder der Katzenrunde AK hatten alle einen Ohrwurm von Katzen auf Sofas. Viel Spaß beim Hören." },
             { tag: 11, ueberschrift: "Tom Paine`s Bones", dateiname: "TomPainesBones", text: "Auf der diesjährigen Trifels haben wir dieses Lied als `die Akkordhosen` beim Burgabend vorgestellt. Henrik hatte es mir ein paar Wochen zuvor gezeigt und ich habe Wochen quasi nur noch `Trials of Cato`gehört. Tolle Band, tolles Stück. Silvan, Henrik und ich haben uns dann recht schnell zusammengefunden und hatten Lust mal etwas schwungvolleres auf die Trifels mitzubringen. \nVielen Dank an Maurice für das Aufnehmen und die Bereitstellung der Tonaufnahme! \nDas Foto ist aus einem kleinen Video vom Burgabend, daher etwas unscharf (auch hier Danke fürs Machen an Maurice). Am besten hat man beim Hören etwas Platz zum Tanzen. \n  -finn" },
             { tag: 12, ueberschrift: "Falling in Love with Broken Hearts", dateiname: "Brokenheart", text: "Von diesem Song von dem Duo `The Bygones` hatte ich dieses Jahr sehr häufig einen Ohrwurm. Maurice hat ihn mir vor einiger Zeit gezeigt und er ist wohl aktuell auch der Einzige, der das Gitarrenriff so cool hinkriegt wie auf der Aufnahme. \n Da wir leider noch keine Aufnahme von dem Lied selbst eingespielt haben findet ihr hier den Link zum Youtube Video: https://www.youtube.com/watch?v=VltRWLkaTh4&list=RDVltRWLkaTh4&start_radio=1  \n -Josie " },
@@ -213,7 +236,7 @@
             { tag: 16, ueberschrift: "Eisenheinrichs Fischerlied", dateiname: "EisenheinrichsFischerlied", text: "Eisenheinrichs Fischerlied habe ich zum ersten Mal auf dem Bundeslager im Sommer gehört. Wahrscheinlich an einem der schönen Abende auf den Teppichen in der Traumoase mit der Notenpressencrew. Erst nach dem Lager habe ich das Lied nicht mehr aus dem Kopf bekommen. Zu der Zeit sind die letzten beiden Strophen als Zusatz entstanden. Die machen das Lied noch etwas kitschiger, das war zumindest der Plan. \n - finn" },
             { tag: 17, ueberschrift: "Abendweise", dateiname: "Abendweise", text: "Mitten in der Eifel standen Josie und ich, im kalten Herbstabend auf einer Wiese und waren auf dem Weg von der Küche zur Hütte. Gar nicht auf den Himmel und auf die Umgebung achtend sind wir hochgelaufen. Josie hat innegehalten, weil sie den Blick nach oben richtete und die Umgebung aktiv wahrnahm. Der Sonnenuntergang erzeugte ein rotes Licht mit hellblauen und weißen Schleiherwolken. Das allein hätte schon zum innehalten gereicht. Die Stille und das leise Rauschen vom Wind sorgte für eine beruhigende Stimmung. Direkt über dem Wald stiegen kurz nach dem innehalten Rabenkrähen auf. Ein ganzer Schwarm, der sich über die Baumspitzen schwang. Die besondere Stille sorgte dafür, dass wir unter den Rabenkrähen stehend das Flügelschlagen und die Bewegungen der Tiere hören konnten. Ein für mich zum Lauschen aufforderndet Moment. Wir standen still und hörten den Flügeln zu.   \n-finn" },
             { tag: 18, ueberschrift: "", dateiname: "", text: "" },
-            { tag: 19, ueberschrift: "Lonesome Traveller", dateiname: "LonesomeTraveller", text: "Der Lonesome Traveller, auch wieder ein Lied welches ich vorallem mit Rike und sülwi viel gesungen habe. Es macht richtig viel Spaß in einer großen Runde mit vielen Instrumenten dieses Lied zu spielen. Die Aufnahme ist von einem schönen Wochenende mit sülwi und Rike. Das schöne Straßenmusikfoto (danke an Franky fürs machen) ist in diesem Winter entstanden. Wir hatten uns zu viert, mit noch Lui, bei mir in Mainz getroffen und haben spontan entschieden noch auf die Straße zu gehen, um Muusik zu machen. Das ist in Mainz echt unkomplziert, nur empfehlensweet ;) \n Viel Freude mit dem Lied! \n  -josie" },
+            { tag: 19, ueberschrift: "Lonesome Traveller", dateiname: "LonesomeTraveller", text: "Der Lonesome Traveller, auch wieder ein Lied welches ich vorallem mit Rike und sülwi viel gesungen habe. Es macht richtig viel Spaß in einer großen Runde mit vielen Instrumenten dieses Lied zu spielen. Die Aufnahme ist von einem schönen Wochenende mit sülwi und Rike. Das schöne Straßenmusikfoto (danke an Franky fürs machen) ist in diesem Winter entstanden. Wir hatten uns zu viert, mit noch Lui, bei mir in Mainz getroffen und haben spontan entschieden noch auf die Straße zu gehen, um Muusik zu machen. Das ist in Mainz echt unkompliziert, nur empfehlensweet ;) \n Viel Freude mit dem Lied! \n  -josie" },
             { tag: 20, ueberschrift: "", dateiname: "", text: "" },
             { tag: 21, ueberschrift: "", dateiname: "", text: "" },
             { tag: 22, ueberschrift: "", dateiname: "", text: "" },
@@ -221,8 +244,33 @@
             { tag: 24, ueberschrift: "", dateiname: "", text: "" }
         ];
 
+        // =====================================================================
+        // SPEZIAL-TÜRCKEN:
+        //   - abschlussTuer: öffnet sich regulär ab dem 24. Dezember 2026
+        //                    (pdfDateiname ohne .pdf -> Notenblätter/DATEI.pdf)
+        //   - geheimTuer:    erscheint nach Doppelklick auf "von Josie & Finn"
+        // =====================================================================
+        const abschlussTuer = {
+            label: "Weihnachtsausklang · 24. Dezember",
+            ueberschrift: "",
+            dateiname: "",
+            pdfDateiname: "AbschlussLiederbuch",
+            pdfLabel: "📄 Alle Lieder (Abschluss-PDF) öffnen",
+            text: ""
+        };
+
+        const geheimTuer = {
+            label: "Geheimes Türchen ✦",
+            ueberschrift: "",
+            dateiname: "",
+            pdfDateiname: "",
+            pdfLabel: "📄 Liedblatt öffnen (PDF)",
+            text: ""
+        };
+
         const MAX_BILDER_PRO_LIED = 8;
         const calendarContainer = document.getElementById('calendar');
+        const specialContainer = document.getElementById('special-doors');
 
         const urlParams = new URLSearchParams(window.location.search);
         const istVorschau = urlParams.get('vorschau') === '1';
@@ -239,6 +287,20 @@
             if (jahr < 2026 || monat < 11) return false;
 
             return tag >= tagNummer;
+        }
+
+        function istAbschlussFreigeschaltet() {
+            if (istVorschau) return true;
+
+            const jetzt = new Date();
+            const jahr = jetzt.getFullYear();
+            const monat = jetzt.getMonth();
+            const tag = jetzt.getDate();
+
+            if (jahr > 2026) return true;
+            if (jahr < 2026 || monat < 11) return false;
+
+            return tag >= 24;
         }
 
         function istHeuteDezember2026(tagNummer) {
@@ -282,27 +344,32 @@
             return bilderHTML;
         }
 
-        tuerchenDaten.forEach(eintrag => {
+        function erstelleTuerElement(config, options = {}) {
             const doorDiv = document.createElement('div');
             doorDiv.className = 'door';
 
-            if (istHeuteDezember2026(eintrag.tag)) {
+            if (options.isToday) {
                 doorDiv.classList.add('today');
             }
+            if (options.isSecret) {
+                doorDiv.classList.add('secret');
+            }
 
-            const freigeschaltet = istTagFreigeschaltet(eintrag.tag);
-            const datei = (eintrag.dateiname || '').trim();
-            const ueberschrift = (eintrag.ueberschrift || '').trim() || datei;
-            const text = (eintrag.text || '').trim();
-            const hatInhalt = Boolean(ueberschrift || datei || text);
+            const freigeschaltet = options.unlocked;
+            const datei = (config.dateiname || '').trim();
+            const pdfDatei = (config.pdfDateiname || '').trim() || datei;
+            const pdfLabel = (config.pdfLabel || '').trim() || '📄 Liedblatt öffnen (PDF)';
+            const ueberschrift = (config.ueberschrift || '').trim() || datei;
+            const text = (config.text || '').trim();
+            const hatInhalt = Boolean(ueberschrift || datei || config.pdfDateiname || text);
 
             let inhaltHTML = '';
 
             if (!freigeschaltet) {
                 doorDiv.classList.add('locked');
-                inhaltHTML = `<p class="locked-message">Dieses Türchen öffnet sich erst am ${eintrag.tag}. Dezember 2026. 🕯️</p>`;
+                inhaltHTML = `<p class="locked-message">${options.lockedText || 'Dieses Türchen öffnet sich erst später. 🕯️'}</p>`;
             } else if (!hatInhalt) {
-                inhaltHTML = `<p class="empty-message">Dieses Türchen ist noch nicht befüllt. Schau am ${eintrag.tag}. Dezember wieder vorbei! 🎄</p>`;
+                inhaltHTML = `<p class="empty-message">${options.emptyText || 'Dieses Türchen ist noch nicht befüllt. 🎄'}</p>`;
             } else {
                 if (ueberschrift) {
                     inhaltHTML += `<div class="door-title">${ueberschrift}</div>`;
@@ -315,8 +382,12 @@
                         <audio controls preload="none" src="musik/${encodedDatei}.mp3">
                             Ihr Browser unterstützt das Audio-Element nicht.
                         </audio><br>
-                        <a href="Notenblätter/${encodedDatei}.pdf" target="_blank" class="pdf-link">📄 Liedblatt öffnen (PDF)</a>
                     `;
+                }
+
+                if (pdfDatei) {
+                    const encodedPdf = encodeURIComponent(pdfDatei);
+                    inhaltHTML += `<a href="Notenblätter/${encodedPdf}.pdf" target="_blank" class="pdf-link">${pdfLabel}</a>`;
                 }
 
                 if (text) {
@@ -328,7 +399,7 @@
 
             doorDiv.innerHTML = `
                 <button class="door-header" type="button">
-                    <span>${eintrag.tag}. Dezember</span>
+                    <span>${config.label}</span>
                     <span class="door-icon">${statusSymbol}</span>
                 </button>
                 <div class="door-content">
@@ -347,7 +418,54 @@
                 }
             });
 
+            return doorDiv;
+        }
+
+        tuerchenDaten.forEach(eintrag => {
+            const doorDiv = erstelleTuerElement(
+                {
+                    label: `${eintrag.tag}. Dezember`,
+                    ueberschrift: eintrag.ueberschrift,
+                    dateiname: eintrag.dateiname,
+                    text: eintrag.text
+                },
+                {
+                    unlocked: istTagFreigeschaltet(eintrag.tag),
+                    isToday: istHeuteDezember2026(eintrag.tag),
+                    lockedText: `Dieses Türchen öffnet sich erst am ${eintrag.tag}. Dezember 2026. 🕯️`,
+                    emptyText: `Dieses Türchen ist noch nicht befüllt. Schau am ${eintrag.tag}. Dezember wieder vorbei! 🎄`
+                }
+            );
             calendarContainer.appendChild(doorDiv);
+        });
+
+        const abschlussElement = erstelleTuerElement(abschlussTuer, {
+            unlocked: istAbschlussFreigeschaltet(),
+            lockedText: "Dieses Abschlusstürchen öffnet sich erst am 24. Dezember 2026. 🕯️",
+            emptyText: "Das Weihnachtslied und die Abschluss-PDF sind noch nicht eingetragen. 🎄"
+        });
+        specialContainer.appendChild(abschlussElement);
+
+        const geheimElement = erstelleTuerElement(geheimTuer, {
+            unlocked: true,
+            isSecret: true,
+            emptyText: "Das geheime Türchen wartet noch auf seinen Inhalt. ✦"
+        });
+        specialContainer.appendChild(geheimElement);
+
+        const secretTrigger = document.getElementById('secret-trigger');
+        secretTrigger.addEventListener('dblclick', () => {
+            const wirdEingeblendet = !geheimElement.classList.contains('revealed');
+            geheimElement.classList.toggle('revealed');
+
+            if (wirdEingeblendet) {
+                geheimElement.classList.add('open');
+                geheimElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                geheimElement.classList.remove('open');
+                const audio = geheimElement.querySelector('audio');
+                if (audio) audio.pause();
+            }
         });
     </script>
 
